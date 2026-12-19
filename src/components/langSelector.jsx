@@ -9,7 +9,7 @@ import corpora from "../js/locales/corpora";
 // Filter here the languages to appear in the UI.
 const langList = locales
   .map(({ isoCode, endonym }) => ({ isoCode, endonym }))
-  .filter((d) => ["en", "de", "fr", "es", "uk"].includes(d.isoCode));
+  .filter((d) => ["en", "de", "fr", "es", "uk", "ar"].includes(d.isoCode));
 
 const iconTranslate = new URL("../img/translate.svg", import.meta.url).href;
 const supportedLanguages = langList.map(({ isoCode }) => isoCode);
@@ -49,7 +49,9 @@ const localize = locI18next.init(i18next);
 const localizeKey = i18next.t;
 
 function getCurrentLanguage() {
-  return normalizeLanguage(i18next.resolvedLanguage || i18next.language || "en");
+  return normalizeLanguage(
+    i18next.resolvedLanguage || i18next.language || "en",
+  );
 }
 
 function LangSelector() {
